@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Books Not Returned</h3>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
+  </div>
+  
+  {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-hover text-white">
+        <thead>
+            <tr>
+                <th><i class="fas fa-book me-2"></i>Book Name</th>
+                <th><i class="fas fa-fingerprint me-2"></i>Book ID</th>
+                <th><i class="fas fa-user-pen me-2"></i>Author</th>
+                <th><i class="fas fa-user-graduate me-2"></i>Student</th>
+                <th><i class="fas fa-calendar-alt me-2"></i>Return Date</th>
+                <th><i class="fas fa-dollar-sign me-2"></i>Cost</th>
+                <th><i class="fas fa-copy me-2"></i>Copies</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.book_name }}</td>
+            <td><span class="badge bg-secondary">{{ r.book_id }}</span></td>
+            <td>{{ r.author }}</td>
+            <td>{{ r.student_name }}</td>
+            <td>{{ r.return_date }}</td>
+            <td>${{ r.cost }}</td>
+            <td>{{ r.copies }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-success d-flex align-items-center">
+        <i class="fas fa-check-circle fa-2x me-3"></i>
+        <div>
+            <strong>Great news!</strong>
+            <p class="mb-0">No overdue or unreturned books found in the system.</p>
+        </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

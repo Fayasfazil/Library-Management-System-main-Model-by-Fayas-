@@ -1,0 +1,18 @@
+{% extends 'libraryapp/base.html' %}
+{% block content %}
+<div class="max-w-xl bg-white p-4 rounded shadow">
+  <form method="post">{% csrf_token %}
+    <div class="flex gap-2">
+      <input name="author" placeholder="Author name" value="{{ author }}" class="flex-1 p-2 border rounded">
+      <button class="bg-indigo-600 text-white px-4 rounded">Search</button>
+    </div>
+  </form>
+  <div class="mt-4">
+    {% if books %}
+      <ul class="list-disc pl-5">{% for b in books %}<li>{{ b }}</li>{% endfor %}</ul>
+    {% elif author %}
+      <div class="text-sm text-gray-600">No books found for '{{ author }}'</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

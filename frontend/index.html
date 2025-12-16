@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Frontend</title>
+    <script type="module" src="/main.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen p-6">
+    <div id="app" class="max-w-3xl mx-auto">
+      <h1 class="text-2xl font-bold mb-4">Library Manager (Frontend)</h1>
+      <div id="status" class="mb-4"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 bg-white rounded shadow">
+          <h2 class="font-semibold">Add Book</h2>
+          <form id="addForm" class="space-y-2 mt-2">
+            <input name="book_name" placeholder="Book name" class="w-full p-2 border rounded" />
+            <input name="book_id" placeholder="Book id" class="w-full p-2 border rounded" />
+            <input name="author" placeholder="Author" class="w-full p-2 border rounded" />
+            <button class="bg-indigo-600 text-white px-3 py-2 rounded">Add</button>
+          </form>
+        </div>
+        <div class="p-4 bg-white rounded shadow">
+          <h2 class="font-semibold">Not Returned</h2>
+          <div id="notReturned" class="mt-2"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

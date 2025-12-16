@@ -1,0 +1,11 @@
+{% extends 'libraryapp/base.html' %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Dashboard</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <a href="/add/" class="p-4 bg-white rounded shadow">Add Book</a>
+  <a href="/author/" class="p-4 bg-white rounded shadow">List by Author</a>
+  <a href="/count/" class="p-4 bg-white rounded shadow">Count Copies</a>
+  <a href="/return/" class="p-4 bg-white rounded shadow">Return Book</a>
+  <a href="/not_returned/" class="p-4 bg-white rounded shadow">Not Returned</a>
+</div>
+{% endblock %}

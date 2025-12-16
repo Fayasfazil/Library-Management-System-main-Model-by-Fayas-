@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0"><i class="fas fa-layer-group me-2 text-gradient"></i>Inventory Count</h3>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
+  </div>
+
+  <form method="post" class="mb-4">
+    <div class="input-group input-group-lg">
+        <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-book-open"></i></span>
+        <input class="form-control border-start-0 ps-0" name="book_name" placeholder="Enter book title" value="{{ book|default('') }}" required>
+        <button class="btn btn-primary px-4">Check Stock</button>
+    </div>
+  </form>
+
+  {% if copies is not none %}
+    <div class="text-center p-5 rounded" style="background: rgba(255,255,255,0.05);">
+        <h5 class="text-muted mb-3">Available Copies for "{{ book }}"</h5>
+        <div class="display-1 fw-bold text-gradient">{{ copies }}</div>
+        <p class="mb-0 mt-3 text-muted">
+            {% if copies > 0 %}
+                <span class="badge bg-success">In Stock</span>
+            {% else %}
+                <span class="badge bg-danger">Out of Stock</span>
+            {% endif %}
+        </p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

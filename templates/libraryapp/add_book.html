@@ -1,0 +1,25 @@
+{% extends 'libraryapp/base.html' %}
+{% block content %}
+<div class="max-w-xl bg-white p-6 rounded shadow">
+  <h3 class="text-lg font-bold mb-4">Add Book</h3>
+  <form method="post">{% csrf_token %}
+    <label class="block">Book Name</label>
+    <input name="book_name" class="w-full p-2 border rounded mb-2" required>
+    <label class="block">Book ID</label>
+    <input name="book_id" class="w-full p-2 border rounded mb-2" required>
+    <label class="block">Author</label>
+    <input name="author" class="w-full p-2 border rounded mb-2" required>
+    <label class="block">Student Name</label>
+    <input name="student_name" class="w-full p-2 border rounded mb-2">
+    <label class="block">Return Date</label>
+    <input name="return_date" type="date" class="w-full p-2 border rounded mb-2">
+    <div class="grid grid-cols-2 gap-2">
+      <input name="cost" type="number" step="0.01" placeholder="Cost" class="p-2 border rounded">
+      <input name="copies" type="number" placeholder="Copies" class="p-2 border rounded" value="1">
+    </div>
+    <div class="mt-4">
+      <button class="bg-green-600 text-white px-4 py-2 rounded">Add</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="glass-card">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+           <h3 class="mb-1"><i class="fas fa-plus-circle text-gradient me-2"></i>Add Book</h3>
+           <p class="text-muted mb-0">Enter the details of the new book.</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-sm"><i class="fas fa-times"></i></a>
+      </div>
+      
+      <form method="post">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Book Name</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-book"></i></span>
+                    <input class="form-control" name="book_name" placeholder="E.g. The Great Gatsby" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Book ID</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-fingerprint"></i></span>
+                    <input class="form-control" name="book_id" placeholder="Unique ID" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Author</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user-pen"></i></span>
+                    <input class="form-control" name="author" placeholder="Author Name" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Student Name</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user-graduate"></i></span>
+                    <input class="form-control" name="student_name" placeholder="Borrower Name">
+                </div>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Return Date</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                    <input class="form-control" name="return_date" type="date">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Cost ($)</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-dollar-sign"></i></span>
+                    <input class="form-control" name="cost" type="number" min="0" placeholder="0">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Copies</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-copy"></i></span>
+                    <input class="form-control" name="copies" type="number" min="1" value="1">
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4 text-end">
+            <button class="btn btn-primary px-4"><i class="fas fa-save me-2"></i>Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

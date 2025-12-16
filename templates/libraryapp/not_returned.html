@@ -1,0 +1,18 @@
+{% extends 'libraryapp/base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+  <h3 class="font-bold mb-2">Not Returned Books</h3>
+  {% if rows %}
+    <table class="w-full border-collapse">
+      <thead><tr class="text-left"><th>Book</th><th>ID</th><th>Author</th><th>Student</th><th>Return</th><th>Cost</th><th>Copies</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr><td>{{ r.0 }}</td><td>{{ r.1 }}</td><td>{{ r.2 }}</td><td>{{ r.3 }}</td><td>{{ r.4 }}</td><td>{{ r.5 }}</td><td>{{ r.6 }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div>No unreturned books found.</div>
+  {% endif %}
+</div>
+{% endblock %}
